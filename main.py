@@ -1,10 +1,10 @@
-import json,os,sys,urllib.request as R,urllib.error as E
+import json,os,sys,urllib.request as R
 U=os.environ.get("MAKEFUN_ENV_URL")or sys.exit()
 def P(p,b):
  q=R.Request(U+p,json.dumps(b).encode())
  try:
   with R.urlopen(q)as r:return json.load(r)
- except E.HTTPError:sys.exit(p)
+ except Exception:sys.exit(p)
 D=((1,-1),(1,1),(-1,-1),(-1,1))
 def N(a,d,k):
  r,f=a>>2,(a&3)*2+(a>>2&1);x,y=r+D[d][0]*k,f+D[d][1]*k
@@ -18,7 +18,7 @@ for a in range(32):
 Z=[[(i*2654435761+j*2246822519)for j in range(32)]for i in range(4)];Y=123456789
 F_="abcdefgh"
 def y_(a):return F_[(a&3)*2+(a>>2&1)]+str(a//4+1)
-B=W=K=0;s=q=g=0;h=0;u=[];n=0;L=0;X=0;t={};k_=[[0,0]for _ in range(64)];H=[0]*2048
+B=W=K=0;s=q=g=0;h=0;u=[];n=0;L=0;X=0
 C=(15<<28,15);T=10000
 def V(x):
  global B,W,K,s,q,h
@@ -124,15 +124,16 @@ def F(d,a,b,p):
 def R_(r):
  global n,X,L,t,k_,H
  t={};k_=[[0,0]for _ in range(64)];H=[0]*2048;n=0;o=list(r);be=o[0];bs=0
+ z=(B|W).bit_count();U=(36000,26000,19000)[(z>10)+(z>17)]
  for d in range(1,13):
-  L=0 if d==1 else 12000;X=0;a=-T-1;sc=[]
+  L=0 if d==1 else U;X=0;a=-T-1;sc=[]
   for m in o:
    m_(m);z=-F(d-1,-T-1,-a,1);U_()
    if X:break
    sc.append((z,m))
    if z>a:a=z
   if X:break
-  sc.sort(reverse=True);bs,be=sc[0];o=[m for _,m in sc]
+  sc.sort(key=lambda x:-x[0]);bs,be=sc[0];o=[m for _,m in sc]
   if bs>=T-200:break
  return be[4]
 while 1:
@@ -141,4 +142,3 @@ while 1:
  while G_["status"]=="your_move":
   V(G_["position"]);g=G_["plies"]
   G_=P("/move",{"game":G_["game"],"move":R_(g_())})
-
